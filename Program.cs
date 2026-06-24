@@ -110,9 +110,14 @@ class Day2_ArraysLists
         while (left < right)
         {
             // TODO: swap arr[left] and arr[right], then move pointers
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
             left++;
             right--;
         }
+
+        Array.Reverse(arr);
     }
 
     // Problem 2: Find max AND min in one pass
@@ -124,6 +129,17 @@ class Day2_ArraysLists
         int max = arr[0];
         int min = arr[0];
         // TODO: loop once, update both max and min
+        for (int i = 1; i < arr.Length; i++)
+        {
+            if (arr[i] >= max)
+            {
+                max = arr[i];
+            }
+            if (arr[i] <= min)
+            {
+                min = arr[i];
+            }
+        }
         return (max, min);
     }
 
@@ -135,7 +151,11 @@ class Day2_ArraysLists
     {
         var freq = new Dictionary<int, int>();
         // TODO: count each number, then filter where count > 1
-        return freq;
+        foreach(int number in arr)
+        {
+            freq[number] = freq.GetValueOrDefault(number, 0) + 1;
+        }
+        return freq.Where(f => f.Value > 1).ToDictionary(f => f.Key, f => f.Value);
     }
 
     // ── BONUS: List<T> vs Array ─────────────────────────────

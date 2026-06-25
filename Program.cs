@@ -151,7 +151,7 @@ class Day2_ArraysLists
     {
         var freq = new Dictionary<int, int>();
         // TODO: count each number, then filter where count > 1
-        foreach(int number in arr)
+        foreach (int number in arr)
         {
             freq[number] = freq.GetValueOrDefault(number, 0) + 1;
         }
@@ -195,8 +195,16 @@ class Day3_TwoPointer
         {
             // TODO: if chars don't match → return false
             // else move both pointers inward
-            left++;
-            right--;
+            if (!s[left].Equals(s[right]))
+            {
+                return false;
+            }
+            else
+            {
+                left++;
+                right--;
+            }
+
         }
         return true;
     }
@@ -234,6 +242,12 @@ class Day3_TwoPointer
         {
             // TODO: if arr[fast] != arr[slow], move slow forward
             // and copy arr[fast] to arr[slow]
+            if (arr[fast] != arr[slow])
+            {
+                slow++;
+                arr[slow] = arr[fast];
+                
+            }
         }
         return slow + 1; // length of unique part
     }
